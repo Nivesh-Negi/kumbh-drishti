@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kumbh Drishti · Control room · Haridwar Kumbh 2027</title>
+<meta name="theme-color" content="#0b1d1a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=Tiro+Devanagari+Hindi&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0b1d1a;--deep:#0f2b27;--card:rgba(17,44,40,.72);--card2:rgba(23,56,51,.8);--line:rgba(245,239,228,.12);--cream:#f5efe4;--mut:rgba(245,239,228,.6);--saff:#ff7a1a;--mari:#ffb627;--red:#ff5a5f;--ok:#3fc1a5;--mint:#e1eeec;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--cream);font:15px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;background:url(dusk.jpg) center/cover;opacity:.22;filter:saturate(1.1)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse at 70% -10%,rgba(255,122,26,.12),transparent 50%),linear-gradient(180deg,rgba(11,29,26,.55),var(--ink) 60%)}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0}
+a{color:inherit;text-decoration:none}
+.it{font-family:"Instrument Serif",serif;font-style:italic;font-weight:400}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.muted{color:var(--mut)}
+/* top bar */
+.bar{position:sticky;top:0;z-index:40;background:rgba(11,29,26,.78);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--saff),var(--mari),var(--ok),var(--mari),var(--saff));background-size:200% 100%;animation:flow 8s linear infinite}
+@keyframes flow{to{background-position:200% 0}}
+.bar .in{display:flex;align-items:center;gap:14px;padding:12px 22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;margin-right:6px}
+.logo .eye{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 22%,var(--mari) 23% 38%,var(--saff) 39%);box-shadow:0 0 18px rgba(255,122,26,.5);animation:breath 3s ease-in-out infinite}
+@keyframes breath{50%{box-shadow:0 0 30px rgba(255,122,26,.85)}}
+.logo small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.logo .hi{font-family:"Tiro Devanagari Hindi";color:var(--mari);font-weight:400;font-size:17px;margin-left:4px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;background:rgba(255,255,255,.03);white-space:nowrap}
+.chip b{font-weight:700}
+.chip.am{border-color:rgba(255,182,39,.4);color:var(--mari)}
+.live{color:var(--red);font-weight:700;letter-spacing:.12em;font-size:12px}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--red);margin-right:7px;animation:blink 1.4s infinite;vertical-align:1px}
+@keyframes blink{50%{opacity:.2}}
+.sp{flex:1}
+.ring{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
+.ring svg{width:38px;height:38px;transform:rotate(-90deg)}
+.ring b{font-size:18px;color:var(--cream);letter-spacing:-.02em}
+select{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:13px}
+select option{background:#0f2b27}
+.desk-btn{background:var(--saff);color:#1d0d00;font-weight:700;border-radius:999px;padding:8px 15px;font-size:13px}
+.tabs{display:flex;gap:4px;padding:0 22px 10px}
+.tabs button{white-space:nowrap;padding:7px 14px;border-radius:999px;font-size:13px;color:var(--mut);border:1px solid transparent}
+.tabs button[aria-selected=true]{color:var(--cream);border-color:var(--line);background:rgba(255,255,255,.05)}
+/* layout */
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(380px,1fr);gap:18px;padding:18px 22px 40px;max-width:1720px;margin:0 auto}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.col>*{flex-shrink:0}
+.right{position:sticky;top:118px;align-self:start;max-height:calc(100vh - 130px);overflow:auto;scrollbar-width:thin}
+@media(max-width:1100px){main{grid-template-columns:1fr}.right{position:relative;top:0;max-height:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;backdrop-filter:blur(10px)}
+.card h2{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--mut);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card h2 .x{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:500;font-size:12px}
+/* map */
+.mapc{padding:0;overflow:hidden;position:relative}
+#map{display:block;width:100%;height:auto;background:#0b1d1a}
+#map .zone{cursor:pointer}
+#map .zone:focus{outline:none}
+#map .zone:focus .halo,#map .zone.sel .halo{stroke:#fff;stroke-width:6}
+.strip{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 14px;border-top:1px solid var(--line)}
+.legend{display:flex;gap:10px;font-size:12px;color:var(--mut);flex-wrap:wrap}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.drills{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.drills span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);align-self:center;margin-right:4px;background:rgba(11,29,26,.7);padding:5px 9px;border-radius:999px}
+.drills button{font-size:12px;background:rgba(11,29,26,.82);border:1px solid rgba(255,182,39,.35);color:var(--mari);border-radius:999px;padding:6px 11px;backdrop-filter:blur(6px);transition:background .2s}
+.drills button:hover{background:var(--mari);color:#1d0d00}
+/* copilot */
+.co{background:linear-gradient(160deg,rgba(255,122,26,.16),rgba(17,44,40,.85) 40%);border:1px solid rgba(255,122,26,.35);position:relative;overflow:hidden}
+.co::after{content:"";position:absolute;inset:-1px;border-radius:16px;pointer-events:none;background:conic-gradient(from var(--a,0deg),transparent 0 70%,rgba(255,182,39,.5) 80%,transparent 90%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:1px;animation:spin 6s linear infinite}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.co .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7d6,var(--mari) 35%,var(--saff) 70%,#9a3412);box-shadow:0 0 22px rgba(255,160,40,.7);animation:orb 2.4s ease-in-out infinite}
+@keyframes orb{50%{transform:scale(1.08);box-shadow:0 0 34px rgba(255,160,40,.95)}}
+.co .hd h2{margin:0;color:var(--cream);font-size:15px;letter-spacing:.02em;text-transform:none}
+.co .hd p{font-size:12px;color:var(--mut)}
+.brief{font-size:14px;line-height:1.55;color:rgba(245,239,228,.9);padding:12px 14px;background:rgba(0,0,0,.18);border-radius:12px;border:1px solid var(--line);min-height:68px}
+.brief b{color:var(--mari)}
+.caret{display:inline-block;width:7px;height:14px;background:var(--mari);vertical-align:-2px;margin-left:2px;animation:blink 1s infinite}
+.nba{margin-top:14px;border-radius:14px;background:rgba(11,29,26,.65);border:1px solid var(--line);padding:16px}
+.nba .lab{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mari);font-weight:700;display:flex;gap:8px;align-items:center}
+.nba .lab .sev{color:#1d0d00;background:var(--mari);border-radius:5px;padding:2px 7px;letter-spacing:.06em}
+.nba .lab .sev.act{background:var(--red);color:#fff}
+.nba .lab .sev.pre{background:#7dd3fc}
+.nba h3{font-size:20px;line-height:1.2;letter-spacing:-.015em;margin:10px 0 6px}
+.nba .who{font-size:13px;color:var(--mut)}
+.nba .who b{color:var(--cream)}
+.why{margin:12px 0;display:flex;flex-direction:column;gap:6px}
+.why div{font-size:13px;color:rgba(245,239,228,.85);display:flex;gap:8px}
+.why div::before{content:"›";color:var(--mari);font-weight:700}
+.impact{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.impact div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:10px;padding:9px 10px}
+.impact span{display:block;font-size:11px;color:var(--mut)}
+.impact b{font-size:18px;letter-spacing:-.02em}
+.conf{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--mut)}
+.conf i{flex:1;height:5px;background:rgba(255,255,255,.08);border-radius:9px;overflow:hidden}
+.conf i b{display:block;height:100%;background:linear-gradient(90deg,var(--saff),var(--mari));border-radius:9px;transition:width .6s}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.go{background:var(--saff);color:#1d0d00;font-weight:700;border-radius:999px;padding:11px 18px;transition:transform .2s,background .2s}
+.go:hover{background:var(--mari);transform:translateY(-1px)}
+.sec{border:1px solid var(--line);border-radius:999px;padding:10px 15px;font-size:13px}
+.sec:hover{background:rgba(255,255,255,.06)}
+.next{margin-top:14px}
+.next h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.nx{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:13px}
+.nx .d{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
+.nx .tx{flex:1}
+.nx .tx small{display:block;color:var(--mut)}
+.nx button{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.nx button:hover{background:var(--cream);color:var(--ink)}
+.auto{display:flex;align-items:center;gap:10px;margin-top:12px;font-size:13px;color:var(--mut)}
+.sw{position:relative;width:40px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);transition:background .3s;flex:0 0 40px}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .3s var(--ease)}
+.sw[aria-checked=true]{background:var(--ok)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.calm{padding:18px;text-align:center;color:var(--mut);font-size:14px}
+/* forecast */
+#fc svg{width:100%;height:auto;display:block}
+.fch{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.fch b{font-size:22px;letter-spacing:-.02em}
+.fch .ttb{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(255,90,95,.14);color:#ff9ea1}
+.fch .ttb.ok{background:rgba(63,193,165,.14);color:var(--ok)}
+/* alerts */
+.al{border:1px solid var(--line);border-left:3px solid var(--mari);border-radius:12px;padding:12px 14px;margin-bottom:10px;background:rgba(0,0,0,.14)}
+.al.act{border-left-color:var(--red);background:rgba(255,90,95,.07)}
+.al.pre{border-left-color:#7dd3fc}
+.al.done{opacity:.5;border-left-color:var(--ok)}
+.al h3{font-size:14px;display:flex;gap:8px;align-items:center}
+.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:5px;background:var(--mari);color:#1d0d00;font-weight:800}
+.al.act .tag{background:var(--red);color:#fff}.al.pre .tag{background:#7dd3fc}.al.done .tag{background:var(--ok)}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0}
+.ladder{display:flex;gap:6px;flex-wrap:wrap;font-size:11px;margin:6px 0}
+.ladder span{border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--mut)}
+.ladder span.on{border-color:var(--mari);color:var(--mari)}
+.steps{list-style:none;display:flex;flex-direction:column;gap:4px;margin:6px 0}
+.steps label{display:flex;gap:8px;font-size:13px;cursor:pointer;align-items:flex-start}
+.steps input{accent-color:var(--saff);margin-top:3px}
+.row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.row button{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+.row button.ack{background:var(--saff);color:#1d0d00;border-color:var(--saff);font-weight:700}
+/* cams & leds */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.two>*{min-width:0}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+@media(max-width:520px){.cam,.camh{grid-template-columns:minmax(0,1fr) 40px 54px 70px}.bar .in{padding:10px 14px;gap:8px}.bar .chip.am,.ring div{display:none}main{padding:14px 12px 30px}.tabs{padding:0 12px 10px;overflow-x:auto}}
+.cam{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 92px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:12.5px}
+.cam .id{display:block;font-size:10.5px;color:var(--mut)}
+.cam .d{font-family:"JetBrains Mono",monospace;font-weight:700;text-align:right}
+.cam .f{font-size:11px;color:var(--mut);text-align:right}
+.camh{display:grid;grid-template-columns:minmax(0,1fr) 48px 62px 92px;gap:8px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);padding-bottom:6px}
+.camh span:not(:first-child){text-align:right}
+.leds{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.led{min-width:0}
+@media(max-width:700px){.led .scr{white-space:normal}.led .lab{flex-wrap:wrap}}
+.led .scr{background:#050505;border-radius:8px;padding:9px 12px;border:1px solid #222;font-family:"JetBrains Mono",monospace;overflow:hidden;white-space:nowrap}
+.led .scr .en{font-size:12.5px;font-weight:700;display:block}
+.led .scr .hi{font-size:12px;font-family:"Tiro Devanagari Hindi";display:block}
+.led .lab{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:11.5px;color:var(--mut);margin-top:4px}
+.led select{font-size:11px;padding:3px 8px;max-width:190px}
+/* tiles */
+.grp{margin-top:14px}
+.grp h3{font-size:14px;display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.code{font-size:11px;font-weight:800;color:#fff;border-radius:5px;padding:2px 7px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.tile{text-align:left;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(0,0,0,.14);transition:border-color .2s,transform .2s}
+.tile:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3)}
+.tile.sel{border-color:var(--mari)}
+.tile .nm{font-size:12px;color:var(--mut);min-height:32px}
+.tile .val{font-size:22px;font-weight:700;letter-spacing:-.02em}
+.tile .val small{font-size:12px;color:var(--mut);font-weight:500}
+.tile .th{font-size:10.5px;color:var(--mut)}
+.tile svg{width:100%;height:30px;margin-top:4px}
+.tile.s-watch{border-color:rgba(255,182,39,.55)}.tile.s-watch .val{color:var(--mari)}
+.tile.s-act{border-color:rgba(255,90,95,.7);background:rgba(255,90,95,.08)}.tile.s-act .val{color:var(--red)}
+/* ops bars */
+.bars .b{display:grid;grid-template-columns:150px 1fr 40px;gap:10px;align-items:center;font-size:12.5px;padding:4px 0}
+.bars i{height:7px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden}
+.bars i b{display:block;height:100%;border-radius:9px;transition:width .6s}
+/* chat */
+#chat{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:10px;scrollbar-width:thin}
+.msg{font-size:13.5px;padding:9px 12px;border-radius:12px;max-width:92%;white-space:pre-line}
+.msg.ai{background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.msg.me{background:var(--saff);color:#1d0d00;align-self:flex-end;font-weight:600}
+#ask{display:flex;gap:8px}
+#q{flex:1;background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:999px;padding:10px 14px}
+#q:focus{outline:2px solid var(--saff);outline-offset:1px}
+.sugs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sugs button{font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:5px 10px;color:var(--mut)}
+.sugs button:hover{color:var(--cream);border-color:var(--mari)}
+/* views */
+.view{padding:18px 22px 40px;max-width:1720px;margin:0 auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+td ol{padding-left:16px}
+.owners{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px;margin-bottom:18px}
+.own{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card)}
+.own h3{font-size:14px}.own p{font-size:12.5px;color:var(--mut)}
+/* overlay */
+#login{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(5,15,13,.7);backdrop-filter:blur(10px);padding:20px;overflow:auto}
+@media(max-width:700px){#login{place-items:start center}#login .box{padding:20px}#login h2{font-size:26px}.desk{padding:10px 12px}}
+#login[hidden]{display:none}
+#login .box{width:min(860px,100%);background:linear-gradient(160deg,#173833,#0b1d1a);border:1px solid var(--line);border-radius:22px;padding:30px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#login h2{font-size:34px;letter-spacing:-.03em;line-height:1.05}
+#login .desks{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+@media(max-width:700px){#login .desks{grid-template-columns:1fr}}
+.desk{text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;transition:border-color .2s,background .2s}
+.desk[aria-pressed=true]{border-color:var(--saff);background:rgba(255,122,26,.1)}
+.desk b{display:block;font-size:15px}.desk span{font-size:12.5px;color:var(--mut)}
+#toasts{position:fixed;right:18px;bottom:18px;z-index:70;display:flex;flex-direction:column;gap:8px;width:min(360px,calc(100vw - 36px))}
+.toast{background:#1a0b0b;border:1px solid rgba(255,90,95,.5);border-radius:12px;padding:11px 14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:tin .5s var(--ease)}
+.toast.w{background:#1d1606;border-color:rgba(255,182,39,.5)}
+.toast.g{background:#0b1d17;border-color:rgba(63,193,165,.6)}
+.toast b{display:block}
+@keyframes tin{from{opacity:0;transform:translateY(14px)}}
+.empty{font-size:13px;color:var(--mut);padding:10px 0}
+@media(max-width:520px){#toasts{right:10px;bottom:10px;width:calc(100vw - 20px)}.toast{font-size:12px;padding:8px 11px}.toast:nth-child(n+2){display:none}}
+:focus-visible{outline:2px solid var(--mari);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="in">
+    <a href="index.html" class="logo" title="Back to the plan"><span class="eye"></span><span>Kumbh Drishti <span class="hi">कुम्भ दृष्टि</span><small>Control room · Haridwar 2027</small></span></a>
+    <span class="live">LIVE SIM</span>
+    <span class="chip mono" id="clock">14 Apr 2027 · 06:10</span>
+    <span class="chip am">Mesh Sankranti · <b>Amrit Snan</b></span>
+    <span class="sp"></span>
+    <div class="ring" title="Kumbh Readiness Index"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="4"/><circle id="ringc" cx="18" cy="18" r="15" fill="none" stroke="#3fc1a5" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="10"/></svg><div><b id="kri">91</b><br>Readiness</div></div>
+    <select id="speed" aria-label="Simulation speed"><option value="1500">1 min / 1.5 s</option><option value="700" selected>1 min / 0.7 s</option><option value="300">1 min / 0.3 s</option><option value="0">Paused</option></select>
+    <button class="desk-btn" id="who" type="button">PMU war room ▾</button>
+  </div>
+  <nav class="tabs" aria-label="Views"><button type="button" data-v="live" aria-selected="true">Live operations</button><button type="button" data-v="book" aria-selected="false">Owners &amp; playbooks</button><button type="button" data-v="log" aria-selected="false">Audit log</button><a href="index.html" style="margin-left:auto;font-size:13px;color:var(--mut);padding:7px 0">← The plan</a></nav>
+</header>
+
+<main id="v-live">
+  <div class="col">
+    <section class="card mapc" aria-label="Live map">
+      <svg id="map" viewBox="120 20 940 610" role="img" aria-label="Satellite map of Haridwar with bathing zones, stations, LED boards and rings coloured by live readings"></svg>
+      <div class="strip"><div><div class="muted" style="font-size:11px;letter-spacing:.14em;text-transform:uppercase">Haridwar live · people per m² · → 10-min forecast</div><div class="legend" style="margin-top:6px"><span><i style="background:#3fc1a5"></i>&lt; 2</span><span><i style="background:#ffd166"></i>2-4</span><span><i style="background:#ff7a1a"></i>4-5</span><span><i style="background:#ff5a5f"></i>&gt; 5</span><span><i style="background:#111;border:2px solid #ffb627;border-radius:2px"></i>LED board</span></div></div>
+      <div class="drills"><span>Rehearsal drills</span><button type="button" data-inj="sub">Slow build · Subhash Ghat</button><button type="button" data-inj="fb">Footbridge surge</button><button type="button" data-inj="hjn">Station crowding</button><button type="button" data-inj="nh334">Highway jam</button><button type="button" data-inj="colkan">Coliform spike</button><button type="button" data-inj="rumour">Rumour spreading</button><button type="button" data-inj="lost">Lost child</button></div></div>
+    </section>
+
+    <section class="card" id="fc" aria-label="Forecast">
+      <h2>Forecast · next 15 min <span class="x muted">Click any zone or tile to inspect</span></h2>
+      <div id="fcb"></div>
+    </section>
+
+    <div class="two">
+      <section class="card" aria-label="AI cameras"><h2>AI cameras <span class="x muted">density now · in 10 min · flow</span></h2><div class="camh"><span>Camera</span><span>Now</span><span>+10 min</span><span>Flow</span></div><div id="cams"></div></section>
+      <section class="card" aria-label="LED guidance boards"><h2>LED guidance boards <span class="x muted">auto from cameras · override</span></h2><div class="leds" id="leds"></div></section>
+    </div>
+
+    <section class="card" aria-label="All readings"><h2>All readings by construct <span class="x muted">dashed lines: watch &amp; act</span></h2><div id="groups"></div></section>
+
+    <div class="two">
+      <section class="card"><h2>Readiness by cluster</h2><div class="bars" id="ready"></div></section>
+      <section class="card"><h2>On duty now</h2><div class="bars" id="duty"></div></section>
+    </div>
+  </div>
+
+  <aside class="col right" aria-label="Sahayak AI copilot">
+    <section class="card co" id="copilot">
+      <div class="hd"><div class="orb" aria-hidden="true"></div><div><h2>Sahayak · AI copilot</h2><p>Simulates the next 10 minutes for every option and recommends the next step</p></div></div>
+      <div class="brief" id="brief" aria-live="polite"></div>
+      <div id="nba"></div>
+      <div class="auto"><button class="sw" id="auto" role="switch" aria-checked="false" aria-label="Autopilot for early warnings"></button><span>Autopilot: dispatch pre-authorised steps for early warnings automatically</span></div>
+    </section>
+
+    <section class="card" aria-label="Alerts"><h2>Alerts for <span id="whoName" style="color:var(--cream);text-transform:none;letter-spacing:0">PMU war room</span> <span class="x muted">app · SMS · IVR</span></h2><div id="alerts"></div></section>
+
+    <section class="card" aria-label="Ask Sahayak"><h2>Ask Sahayak</h2>
+      <div class="sugs"><button type="button" data-q="What should I do next?">What next?</button><button type="button" data-q="Why is the footbridge alert red and who must act?">Footbridge alert</button><button type="button" data-q="Is the Haridwar Jn platform safe for the next train?">Station safety</button><button type="button" data-q="Is the Ganga water safe to bathe at Har Ki Pauri?">Water quality</button><button type="button" data-q="A rumour says a bridge collapsed. What do we do?">Rumour</button></div>
+      <div id="chat"><div class="msg ai">Namaste. I watch every reading, forecast the next 10-15 minutes and suggest the next step from the agreed playbooks. Ask me anything about the live situation.</div></div>
+      <form id="ask"><label for="q" style="position:absolute;left:-9999px">Ask Sahayak</label><input id="q" autocomplete="off" placeholder="Ask about the live situation"><button type="submit" class="go" style="padding:9px 16px">Ask</button></form>
+    </section>
+  </aside>
+</main>
+
+<section id="v-book" class="view" hidden>
+  <h2 style="font-size:36px;letter-spacing:-.03em;margin-bottom:6px">Owners, thresholds <span class="it" style="color:var(--mari)">&amp; playbooks</span></h2>
+  <p class="muted" style="margin-bottom:18px">Each reading has a watch line, an act line, one accountable owner, an escalation ladder (2 min unacknowledged → next rung; 5 min → PMU) and pre-authorised steps.</p>
+  <div class="owners" id="owners"></div>
+  <div class="card" style="overflow:auto"><table><thead><tr><th>Construct</th><th>Reading</th><th>Watch at</th><th>Act at</th><th>Owner → escalation</th><th>Pre-authorised playbook</th></tr></thead><tbody id="tbook"></tbody></table></div>
+</section>
+<section id="v-log" class="view" hidden>
+  <h2 style="font-size:36px;letter-spacing:-.03em;margin-bottom:6px">Audit <span class="it" style="color:var(--mari)">log</span></h2>
+  <p class="muted" style="margin-bottom:18px">Every alert, acknowledgement, AI recommendation, approval and override, with who and when. This is what the open audit after the Mela reads.</p>
+  <div class="card" style="overflow:auto"><table><thead><tr><th>Time</th><th>Event</th><th>Reading</th><th>Who</th></tr></thead><tbody id="tlog"></tbody></table></div>
+</section>
+
+<div id="login" role="dialog" aria-modal="true" aria-labelledby="lgT">
+  <div class="box">
+    <div class="muted" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase">Kumbh Drishti · 14 Apr 2027 · Amrit Snan (design day)</div>
+    <h2 id="lgT" style="margin-top:10px">Choose your desk. <span class="it" style="color:var(--mari)">Each owner sees their alerts first.</span></h2>
+    <p class="muted" style="margin-top:10px">A prototype for judges: readings are simulated. The PMU war room sees all five constructs; start there.</p>
+    <div class="desks" id="desks"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="go" id="enter">Enter control room →</button><button type="button" class="sec" id="cancel">Cancel</button></div>
+  </div>
+</div>
+<div id="toasts" aria-live="polite"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = v => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COL = {C1:'#ff5a5f',C2:'#3b82f6',C3:'#ff7a1a',C4:'#22a06b',C5:'#a855f7'};
+const CN = {C1:'Crowd safety at ghats',C2:'Transit hubs',C3:'Traffic & roads',C4:'Sanitation & clean water',C5:'VIP & public communication'};
+const W8 = {C1:1.6,C2:1.45,C3:1.0,C4:0.85,C5:0.8};
+const OWN = {
+  pmu:{n:'PMU war room',d:'Plans, rehearses, certifies; sees all five constructs',c:['C1','C2','C3','C4','C5']},
+  ssp:{n:'SSP Kumbh',d:'Crowd safety at ghats & bridges, lost persons',c:['C1'],lad:['SSP Kumbh','Mela Adhikari','PMU war room + DM']},
+  rly:{n:'Northern Railway, Moradabad Div',d:'Stations, platforms, special trains',c:['C2'],lad:['Station Director, Haridwar Jn','Sr DCM Moradabad','PMU war room + DRM']},
+  trf:{n:'SP Traffic',d:'Rings, parking, highway queues',c:['C3'],lad:['SP Traffic','IG Kumbh + UP Police nodal','PMU war room']},
+  san:{n:'Nagar Nigam & UKPCB',d:'Toilets, drains, water quality, Swachh Mitras',c:['C4'],lad:['Nagar Nigam health officer','UKPCB regional officer','PMU war room']},
+  inf:{n:'Info Dept & DM',d:'Kumbh Satya bulletins, rumours, VIP windows',c:['C5'],lad:['Police PRO','DM Haridwar','PMU war room']}
+};
+const PB = {
+  dens:{w:['Pause the next batch release at the upstream gate','Ghat Mitras slow the walk-in and open side lanes','Open the nearest Night Jagran pavilion as overflow','Loudspeaker: the alternate ghat is equally sacred, 5 min away'],
+        a:['Close the entry gate to this zone now','Divert new arrivals to the next-quietest ghat','Push a slot-shift SMS to pilgrims booked in the next hour','Move 2 reserve steward teams and an ambulance to the exit side']},
+  hold:{w:['Hold Ring-2 shuttles for 10 min','Start the live aarti screen and chai in the pavilion'],a:['Stop new entries to holding; route to Bairagi overflow','Release batches only at the exit bridge pace']},
+  stn:{w:['Pause general ticket sales at this station','Move arrivals into the holding area before platforms','Announce one unique name for the next special'],a:['Freeze platform changes for 30 min','Hold passengers in holding; RPF line control at stairs','Ask Moradabad control for an extra rake now','No headloads on the footover bridge: staff at both ends']},
+  road:{w:['Switch Ring-3 staging to hold-and-release','Push reroute to Google Maps & Mappls','Open overflow parking at the next hub'],a:['UP Police holds traffic at the state border','Divert to Roorkee / Muzaffarnagar staging','Shuttle frequency up; ambulance lane kept clear']},
+  park:{w:['Send arrivals to the next hub with free slots','Shuttles every 3 min'],a:['Close this hub; divert at the Ring-3 staging point','Update the live sign boards']},
+  coli:{w:['Swachh Mitras check sealed toilet tanks within 300 m','UKPCB resamples within 2 hours','Inspect the nearest drain-mouth trap'],a:['Advisory: bathe at the upstream ghat (ritual unchanged)','Close the leaking toilet block; send a tanker crew','Publish the reading on the public coliform board']},
+  swc:{w:['Send the nearest Swachh Mitra team','Flag the vendor: score below contract level'],a:['Replace the toilet block crew within 30 min','Withhold this week\'s outcome payment until the score recovers']},
+  disc:{w:['Police PRO drafts a holding statement','Gather confirmed facts from the incident owner'],a:['Publish a Kumbh Satya bulletin now with confirmed facts','Relay on Ganga Sabha loudspeakers and IVR']},
+  rum:{w:['Fact-check desk confirms the real situation','Draft a short rebuttal in Hindi and English'],a:['Publish the rebuttal on all official handles','Ganga Sabha & Akhara loudspeakers read it out','Ask platforms to label the false post']},
+  lost:{w:['Call the family number on the QR band','Alert the nearest Khoya-Paya kendra'],a:['Broadcast the description on ghat PA and Seva Corps radios','Hold the zone exits for a quick check']}
+};
+const M = [
+ {id:'hkp',c:'C1',o:'ssp',n:'Har Ki Pauri island',u:'/m²',b:3.0,w:4,a:5,pb:'dens',z:[606,252],d:1},
+ {id:'fb',c:'C1',o:'ssp',n:'Footbridges 1-5 (busiest)',u:'/m²',b:3.2,w:4,a:5,pb:'dens',z:[562,296],d:1,l:1},
+ {id:'sub',c:'C1',o:'ssp',n:'Subhash Ghat',u:'/m²',b:2.5,w:4,a:5,pb:'dens',z:[556,345],d:1},
+ {id:'bhu',c:'C1',o:'ssp',n:'Bhupatwala ghats (north)',u:'/m²',b:2.0,w:4,a:5,pb:'dens',z:[655,116],d:1},
+ {id:'kan',c:'C1',o:'ssp',n:'Kankhal ghats (south)',u:'/m²',b:1.8,w:4,a:5,pb:'dens',z:[470,482],d:1},
+ {id:'hold',c:'C1',o:'ssp',n:'Pantdeep holding fill',u:'%',b:62,w:85,a:95,pb:'hold',z:[700,188],d:0},
+ {id:'lost',c:'C1',o:'ssp',n:'Lost-person reunion, average',u:'min',b:48,w:90,a:120,pb:'lost',d:0},
+ {id:'hjn',c:'C2',o:'rly',n:'Haridwar Jn platforms',u:'/m²',b:2.8,w:3.5,a:4,pb:'stn',z:[453,342],d:1,st:1,l:1},
+ {id:'jwl',c:'C2',o:'rly',n:'Jwalapur platforms',u:'/m²',b:2.0,w:3.5,a:4,pb:'stn',z:[200,512],d:1,st:1},
+ {id:'mot',c:'C2',o:'rly',n:'Motichur / Raiwala',u:'/m²',b:1.6,w:3.5,a:4,pb:'stn',z:[612,72],d:1,st:1,l:1},
+ {id:'nh334',c:'C3',o:'trf',n:'NH-334 queue, Roorkee side',u:'km',b:4.6,w:7,a:10,pb:'road',d:1},
+ {id:'nh34',c:'C3',o:'trf',n:'NH-34 queue, Najibabad side',u:'km',b:2.6,w:7,a:10,pb:'road',d:1},
+ {id:'park',c:'C3',o:'trf',n:'Ring-2 parking fill',u:'%',b:65,w:80,a:85,pb:'park',d:0},
+ {id:'delay',c:'C3',o:'trf',n:'Entry delay to the core',u:'min',b:30,w:45,a:60,pb:'road',d:0},
+ {id:'colhkp',c:'C4',o:'san',n:'Faecal coliform, Har Ki Pauri',u:'MPN',b:1400,w:2000,a:2500,pb:'coli',d:0,int:1},
+ {id:'colkan',c:'C4',o:'san',n:'Faecal coliform, Kankhal',u:'MPN',b:1500,w:2000,a:2500,pb:'coli',d:0,int:1},
+ {id:'swachh',c:'C4',o:'san',n:'Swachh Score, toilet blocks',u:'/5',b:4.3,w:3.8,a:3.5,pb:'swc',d:1,down:1},
+ {id:'uptime',c:'C4',o:'san',n:'Toilet blocks in service',u:'%',b:97.5,w:95,a:90,pb:'swc',d:1,down:1},
+ {id:'disc',c:'C5',o:'inf',n:'Oldest unconfirmed incident',u:'min',b:6,w:45,a:60,pb:'disc',d:0},
+ {id:'rumour',c:'C5',o:'inf',n:'Time to rebut a rumour',u:'min',b:9,w:20,a:30,pb:'rum',d:0}
+];
+const byId = Object.fromEntries(M.map(m => [m.id, m]));
+const PRE = ['Pre-position 2 steward teams at the entry gate','Switch nearby LED boards to the quieter ghat','Slow the next batch release by 2 minutes'];
+const stepsOf = a => a.sev === 'pre' ? PRE : PB[byId[a.mid].pb][a.sev === 'act' ? 'a' : 'w'];
+const SEVN = {pre:'Early warning', watch:'Watch', act:'Act now', done:'Resolved'};
+const CAMS = [['CAM-HKP-01','Brahmakund steps','hkp'],['CAM-HKP-04','Har Ki Pauri clock tower','hkp'],['CAM-FB-02','Footbridge 2, west end','fb'],['CAM-FB-03','Footbridge 3, east end','fb'],['CAM-SUB-01','Subhash Ghat stairs','sub'],['CAM-BHU-02','Bhupatwala ghat 7','bhu'],['CAM-KAN-01','Kankhal ghats','kan'],['CAM-HJN-P1','Haridwar Jn, platform 1','hjn'],['CAM-HJN-FOB','Haridwar Jn foot-over bridge','hjn'],['CAM-JWL-P2','Jwalapur, platform 2','jwl']];
+const LEDS = [
+ {id:'L1',n:'Upper Road, HKP approach',t:'hkp',alt:['Subhash Ghat','सुभाष घाट',5],xy:[520,395]},
+ {id:'L2',n:'Malviya Dweep footbridge entry',t:'fb',alt:['Bhupatwala ghats','भूपतवाला घाट',9],xy:[560,215]},
+ {id:'L3',n:'Haridwar Jn exit',t:'hjn',stn:1,xy:[440,400]},
+ {id:'L4',n:'Bairagi Haat hub (Ring 2)',t:'hkp',alt:['Kankhal ghats','कनखल घाट',12],xy:[540,520]},
+ {id:'L5',n:'Chandi Ghat bridge, NH-34',t:'nh34',road:['Chandi Ghat park-&-ride','चंडी घाट पार्किंग'],xy:[690,300]},
+ {id:'L6',n:'Bahadrabad, NH-334',t:'nh334',road:['Bahadrabad park-&-ride','बहादराबाद पार्किंग'],xy:[150,440]},
+ {id:'L7',n:'Bhupatwala main road',t:'bhu',alt:['Har Ki Pauri','हर की पौड़ी',14],xy:[585,150]},
+ {id:'L8',n:'Kankhal crossing',t:'kan',alt:['Subhash Ghat','सुभाष घाट',10],xy:[360,560]}];
+const OVR = {'':'AI auto (from cameras)', stop:'Stop here · wait for steward', sacred:'All ghats equally sacred today', med:'Medical help: post 200 m ahead', lost:'Lost someone? Khoya-Paya kendra →'};
+const OVRH = {stop:'यहीं रुकें · सेवक के निर्देश की प्रतीक्षा करें', sacred:'आज सभी घाट समान रूप से पवित्र', med:'चिकित्सा सहायता: 200 मीटर आगे', lost:'कोई बिछड़ गया? खोया-पाया केंद्र →'};
+
+let S = {t:370, who:'pmu', hist:{}, val:{}, inc:{}, alerts:[], log:[], ovr:{}, ramp:0, sel:'fb', auto:false, seed:7};
+M.forEach(m => { S.hist[m.id] = []; S.inc[m.id] = 0; });
+S.inc.fb = 1.3; S.inc.nh334 = 3.4;
+let SIM = false;
+const hhmm = t => String(Math.floor(t / 60) % 24).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0');
+const fmt = (m, v) => m.int ? Math.round(v).toLocaleString('en-IN') : (m.u === '%' || m.u === 'min') ? Math.round(v) : v.toFixed(1);
+const lvl = (m, v) => m.down ? (v <= m.a ? 'act' : v <= m.w ? 'watch' : 'ok') : (v >= m.a ? 'act' : v >= m.w ? 'watch' : 'ok');
+const intensity = t => 0.8 + 0.42 * Math.exp(-(((t - 450) / 170) ** 2));
+const rnd = () => { S.seed = (S.seed * 16807) % 2147483647; return S.seed / 2147483647; };
+const scaleOf = m => m.int ? 120 : m.u === '%' ? 2 : m.u === 'min' ? 4 : m.u === 'km' ? 0.5 : m.down ? 0.12 : 0.15;
+const short = m => m.n.replace(' (busiest)', '').replace(' (north)', '').replace(' (south)', '');
+
+function readings() {
+  const k = intensity(S.t);
+  for (const m of M) {
+    const n = (rnd() - 0.5) * 0.06; let v;
+    if (m.down) v = m.b - (k - 1) * (m.u === '%' ? 3 : 0.5) - S.inc[m.id] + n * m.b * 0.3;
+    else if (m.id === 'disc' || m.id === 'rumour' || m.id === 'lost') v = m.b * (0.9 + n * 3) + S.inc[m.id];
+    else v = m.b * k * (1 + n) + S.inc[m.id];
+    if (m.u === '%') v = Math.min(v, 100);
+    v = Math.max(0, v); S.val[m.id] = v;
+    const h = S.hist[m.id]; h.push(v); if (h.length > 40) h.shift();
+  }
+}
+function addLog(ev, m, who) { if (SIM) return; S.log.unshift({t: S.t, ev, r: m ? `${m.n}: ${fmt(m, S.val[m.id])} ${m.u}` : '', who}); if (S.log.length > 300) S.log.pop(); }
+function toast(html, cls = '') { if (SIM) return; const el = document.createElement('div'); el.className = 'toast ' + cls; el.innerHTML = html; $('#toasts').prepend(el); [...$('#toasts').children].slice(3).forEach(x => x.remove()); setTimeout(() => el.remove(), 5000); }
+function alertToast(a) { const m = byId[a.mid]; toast(`<b>${SEVN[a.sev]} · ${esc(m.n)}</b>${a.sev === 'pre' ? `Forecast ${a.pr.toFixed(1)} ${esc(m.u)} in 10 min · sent to ${esc(OWN[m.o].n)} and the PMU` : `${esc(fmt(m, S.val[m.id]))} ${esc(m.u)} · sent to ${esc(OWN[m.o].n)} by app, SMS and IVR`}`, a.sev === 'act' ? '' : 'w'); }
+const newA = (m, sev, extra = {}) => Object.assign({id: Math.random().toString(36).slice(2, 8), mid: m.id, sev, t0: S.t, ack: null, done: {}, esc: 0}, extra);
+
+// ---------- forecasting model ----------
+function fit(m, n = 10) {
+  const h = S.hist[m.id].slice(-n); const N = h.length; if (N < 3) return {b: 0, a: h.at(-1) || 0, r2: 0, sd: 0, last: h.at(-1) || 0};
+  let sx = 0, sy = 0, sxx = 0, sxy = 0; h.forEach((y, x) => { sx += x; sy += y; sxx += x * x; sxy += x * y; });
+  const b = (N * sxy - sx * sy) / (N * sxx - sx * sx || 1), a = (sy - b * sx) / N;
+  let ss = 0, st = 0; const my = sy / N; h.forEach((y, x) => { ss += (y - (a + b * x)) ** 2; st += (y - my) ** 2; });
+  return {b, a, r2: st ? Math.max(0, 1 - ss / st) : 0.5, sd: Math.sqrt(ss / Math.max(1, N - 2)), last: h.at(-1)};
+}
+function forecast(m, h) {
+  const f = fit(m), k0 = intensity(S.t), k1 = intensity(S.t + h);
+  const seasonal = (m.down || ['disc','rumour','lost'].includes(m.id)) ? 0 : m.b * (k1 - k0);
+  let v = f.last + f.b * h * 0.85 + seasonal;
+  if (m.u === '%') v = Math.min(100, v);
+  return Math.max(0, v);
+}
+const proj = m => forecast(m, 10);
+function ttb(m, thr) {
+  const v = S.val[m.id]; if (m.down ? v <= thr : v >= thr) return 0;
+  for (let h = 1; h <= 30; h++) { const p = forecast(m, h); if (m.down ? p <= thr : p >= thr) return h; }
+  return Infinity;
+}
+
+// ---------- simulation core ----------
+function check() {
+  for (const m of M) {
+    const v = S.val[m.id], L = lvl(m, v);
+    let a = S.alerts.find(x => x.mid === m.id && !x.closed);
+    const pr = proj(m);
+    if (L === 'ok' && m.u === '/m²' && pr >= m.w + 0.1 && pr - v >= 0.25) {
+      if (!a) { a = newA(m, 'pre', {pr}); S.alerts.unshift(a); addLog(`AI camera early warning: ${pr.toFixed(1)}/m² expected in 10 min`, m, OWN[m.o].n + ' + PMU'); alertToast(a); }
+      a.pr = pr; a.okFor = 0; continue;
+    }
+    if (L !== 'ok') {
+      if (!a) { a = newA(m, L); S.alerts.unshift(a); addLog(`Alert raised (${L})`, m, OWN[m.o].n); alertToast(a); }
+      else if (a.sev === 'pre') { a.sev = L; a.done = {}; addLog('Early warning became ' + SEVN[L], m, OWN[m.o].n); alertToast(a); }
+      else if (L === 'act' && a.sev === 'watch') { a.sev = 'act'; a.done = {}; addLog('Raised to act level', m, OWN[m.o].n); alertToast(a); }
+      a.okFor = 0;
+    } else if (a) { a.okFor = (a.okFor || 0) + 1; if (a.okFor >= 3) { a.closed = true; a.sev = 'done'; addLog('Back within limits: alert closed', m, 'System'); } }
+    if (a && !a.closed && !a.ack) { const age = S.t - a.t0, e = age >= 5 ? 2 : age >= 2 ? 1 : 0; if (e > a.esc) { a.esc = e; addLog(`Escalated to ${OWN[m.o].lad[e]}`, m, 'System'); } }
+  }
+}
+function act() {
+  for (const a of S.alerts) {
+    if (a.closed) continue;
+    const m = byId[a.mid], steps = stepsOf(a), n = Object.keys(a.done).length, share = n / steps.length, cut = a.ack ? 0.04 + 0.16 * share : 0, sc = scaleOf(m);
+    if (share === 0) S.inc[m.id] += sc * 0.15; else S.inc[m.id] = Math.max(-sc, S.inc[m.id] - sc * cut * 3);
+  }
+  for (const m of M) if (!S.alerts.some(a => a.mid === m.id && !a.closed)) S.inc[m.id] *= 0.97;
+}
+function step() { S.t++; if (S.ramp > 0) { S.ramp--; S.inc.sub += 0.12; } act(); readings(); check(); }
+
+// ---------- AI copilot: what-if simulation + ranking ----------
+function whatIf(apply, mid, ticks = 10) {
+  const snap = JSON.stringify(S); SIM = true;
+  try { if (apply) apply(); for (let i = 0; i < ticks; i++) step(); return {v: S.val[mid], peak: Math.max(...S.hist[mid].slice(-ticks))}; }
+  finally { S = JSON.parse(snap); SIM = false; }
+}
+function nextStepIdx(a) { const st = stepsOf(a); for (let i = 0; i < st.length; i++) if (!a.done[i]) return i; return -1; }
+function candidates() {
+  const mine = m => S.who === 'pmu' || m.o === S.who, out = [];
+  for (const m of M) {
+    if (!mine(m)) continue;
+    const a = S.alerts.find(x => x.mid === m.id && !x.closed), v = S.val[m.id], L = lvl(m, v), p10 = proj(m);
+    const toW = ttb(m, m.w), toA = ttb(m, m.a);
+    if (!a && L === 'ok' && toW > 12) continue;
+    let sev = a ? a.sev : (toW <= 12 ? 'pre' : 'ok'); if (sev === 'ok') continue;
+    const si = a ? nextStepIdx(a) : 0;
+    if (a && a.ack && si < 0) continue;
+    const steps = a ? stepsOf(a) : PRE;
+    const lc = t => /^[A-Z][a-z]/.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t;
+    const action = a && !a.ack ? `Acknowledge and ${lc(steps[0])}` : steps[Math.max(0, si)];
+    const base = {act: 100, watch: 62, pre: 40}[sev] + (toA < Infinity ? Math.max(0, 25 - toA * 2.5) : 0) + (a && !a.ack ? 14 + a.esc * 6 : 0) - (a ? Object.keys(a.done).length * 6 : 0);
+    out.push({m, a, sev, v, p10, toW, toA, si: Math.max(0, si), action, steps, score: base * W8[m.c], owner: a ? OWN[m.o].lad[a.esc] : OWN[m.o].lad[0]});
+  }
+  return out.sort((x, y) => y.score - x.score);
+}
+function applyRec(c) {
+  return () => {
+    let a = S.alerts.find(x => x.id === c.a?.id);
+    if (!a) { a = newA(c.m, 'pre', {pr: c.p10}); S.alerts.unshift(a); }
+    if (!a.ack) a.ack = S.t;
+    a.done[nextStepIdx(a) < 0 ? 0 : nextStepIdx(a)] = S.t;
+    return a;
+  };
+}
+function evaluate(c) {
+  const without = whatIf(null, c.m.id), withA = whatIf(applyRec(c), c.m.id), f = fit(c.m);
+  const conf = Math.round(Math.min(94, 58 + 30 * f.r2 + Math.min(6, S.hist[c.m.id].length / 5)));
+  return {without, withA, conf};
+}
+let REC = [], recKey = '';
+function think() {
+  const cs = candidates(); REC = cs.slice(0, 4).map(c => Object.assign(c, evaluate(c)));
+  if (S.auto) { const p = REC.find(c => c.sev === 'pre'); if (p && (!p.a || !p.a.ack || nextStepIdx(p.a) >= 0)) dispatch(p, 'Autopilot'); }
+}
+function dispatch(c, by) {
+  const a = applyRec(c)();
+  const st = stepsOf(a), idx = Object.keys(a.done).map(Number).sort((x, y) => y - x)[0];
+  addLog(`${by === 'Autopilot' ? 'Autopilot dispatched' : 'Sahayak recommendation approved'}: ${st[idx] || c.action}`, c.m, by || OWN[S.who].n);
+  toast(`<b>Dispatched · ${esc(short(c.m))}</b>${esc(st[idx] || c.action)} → ${esc(OWN[c.m.o].lad[a.esc])} by app, SMS and IVR`, 'g');
+  S.sel = c.m.id;
+}
+
+// ---------- rendering ----------
+const zc = v => v >= 5 ? '#ff5a5f' : v >= 4 ? '#ff7a1a' : v >= 2 ? '#ffd166' : '#3fc1a5';
+function boardMsg(b) {
+  if (S.ovr[b.id]) return {en: OVR[S.ovr[b.id]], hi: OVRH[S.ovr[b.id]], c: '#e9e9e9'};
+  const m = byId[b.t], v = S.val[m.id], L = lvl(m, v), pre = S.alerts.some(a => a.mid === m.id && !a.closed && a.sev === 'pre');
+  if (b.stn) return L === 'ok' ? {en: 'Platforms clear · Train to Delhi 07:40 · Platform 2', hi: 'प्लेटफॉर्म खाली · दिल्ली ट्रेन 07:40 · प्लेटफॉर्म 2', c: '#4ade80'} : {en: 'Platforms full · Wait in Holding Area B · Trains every 8 min', hi: 'प्लेटफॉर्म भरे हैं · होल्डिंग एरिया B में रुकें', c: L === 'act' ? '#ff4d4d' : '#ffb627'};
+  if (b.road) return L === 'ok' ? {en: `Road clear · ${fmt(m, v)} km queue · Continue`, hi: `रास्ता साफ़ · ${fmt(m, v)} किमी कतार`, c: '#4ade80'} : {en: `Queue ${fmt(m, v)} km · Park at ${b.road[0]} →`, hi: `कतार ${fmt(m, v)} किमी · ${b.road[1]} पर रुकें →`, c: L === 'act' ? '#ff4d4d' : '#ffb627'};
+  const name = short(m);
+  if (L === 'act') return {en: `${name}: gate closed for safety · ${b.alt[0]} ${b.alt[2]} min →`, hi: `सुरक्षा हेतु प्रवेश बंद · ${b.alt[1]} ${b.alt[2]} मिनट →`, c: '#ff4d4d'};
+  if (L === 'watch' || pre) return {en: `${name} busy · ${b.alt[0]} equally sacred, ${b.alt[2]} min →`, hi: `भीड़ अधिक · ${b.alt[1]} समान पवित्र, ${b.alt[2]} मिनट →`, c: '#ffb627'};
+  return {en: `${name} open · walk straight ahead`, hi: 'घाट खुला है · सीधे चलें', c: '#4ade80'};
+}
+function drawMap() {
+  const sel = S.who === 'pmu' ? null : OWN[S.who].c, dim = m => sel && !sel.includes(m.c) ? 0.25 : 1;
+  const T = (x, y, t, c, fs = 20, a = 'start') => `<text x="${x}" y="${y}" text-anchor="${a}" font-size="${fs}" font-weight="700" fill="${c}" paint-order="stroke" stroke="#06201f" stroke-width="5" font-family="Inter Tight, sans-serif">${t}</text>`;
+  let s = `<image href="map.jpg" x="0" y="0" width="1325" height="788" preserveAspectRatio="none"/><rect width="1325" height="788" fill="#06201f" opacity=".32"/>
+  <circle cx="606" cy="262" r="300" fill="none" stroke="#9fe0c9" stroke-opacity=".6" stroke-width="3" stroke-dasharray="14 10"><animateTransform attributeName="transform" type="rotate" from="0 606 262" to="360 606 262" dur="120s" repeatCount="indefinite"/></circle>
+  <circle cx="606" cy="262" r="120" fill="#ff5a5f" fill-opacity=".07" stroke="#ff8a8a" stroke-width="3" stroke-dasharray="10 8"/>
+  ${T(742, 370, 'Ring 1: no vehicles', '#ffb4b4')}${T(770, 530, 'Ring 2: park-&amp;-ride + Haats', '#bff0dd')}${T(135, 586, '← NH-334 to Roorkee, Delhi', '#ffd28a')}${T(610, 612, 'NH-34 to Najibabad ↓', '#ffd28a')}${T(900, 60, '↑ Rishikesh', '#ffd28a')}${T(1052, 624, 'Imagery: Google Maps', '#e6efe9', 15, 'end')}`;
+  for (const b of LEDS) { const g = boardMsg(b); s += `<g><rect x="${b.xy[0] - 20}" y="${b.xy[1] - 13}" width="40" height="26" rx="4" fill="#070707" stroke="${g.c}" stroke-width="3"/><rect x="${b.xy[0] - 13}" y="${b.xy[1] - 6}" width="26" height="12" fill="${g.c}" opacity=".9"/>${T(b.xy[0], b.xy[1] + 34, b.id, '#ffd166', 17, 'middle')}</g>`; }
+  for (const m of M.filter(m => m.z)) {
+    const v = S.val[m.id] ?? m.b, [x, y] = m.z, st = m.st, c = m.u === '%' ? (v >= m.a ? '#ff5a5f' : v >= m.w ? '#ff7a1a' : '#3fc1a5') : st ? (v >= m.a ? '#ff5a5f' : v >= m.w ? '#ff7a1a' : v >= 2 ? '#ffd166' : '#3fc1a5') : zc(v);
+    const r = m.id === 'hkp' ? 32 : m.id === 'fb' ? 24 : st ? 22 : 27, pulse = lvl(m, v) === 'act', pr = proj(m), up = pr > v + 0.15;
+    s += `<g class="zone ${S.sel === m.id ? 'sel' : ''}" tabindex="0" role="button" data-id="${m.id}" aria-label="${esc(m.n)}: ${fmt(m, v)} ${esc(m.u)}" opacity="${dim(m)}">
+      ${pulse ? `<circle cx="${x}" cy="${y}" r="${r + 10}" fill="${c}" opacity=".25"><animate attributeName="r" values="${r + 6};${r + 28};${r + 6}" dur="1.6s" repeatCount="indefinite"/></circle>` : ''}
+      <circle class="halo" cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="#0b2a2b" stroke-width="4"/>
+      ${st ? `<rect x="${x - 11}" y="${y - 9}" width="22" height="18" rx="4" fill="#0b2a2b"/>` : `<text x="${x}" y="${y + 7}" text-anchor="middle" font-size="20" font-weight="800" fill="#10201f" font-family="Inter Tight, sans-serif">${fmt(m, v)}</text>`}
+      ${T(m.l ? x - r - 8 : x + r + 8, y - 3, esc(short(m).replace(' platforms', ' stn')), '#fff', 21, m.l ? 'end' : 'start')}
+      ${T(m.l ? x - r - 8 : x + r + 8, y + 20, `${fmt(m, v)} ${esc(m.u)}${up ? ` → ${pr.toFixed(1)}` : ''}`, up ? '#ffd28a' : '#d8ebe4', 18, m.l ? 'end' : 'start')}</g>`;
+  }
+  $('#map').innerHTML = s;
+}
+function spark(m) {
+  const h = S.hist[m.id]; if (h.length < 2) return '';
+  const lo = Math.min(...h, m.down ? m.a : 0), hi = Math.max(...h, m.a) * 1.05, y = v => 28 - (v - lo) / (hi - lo || 1) * 26;
+  return `<svg viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><line x1="0" x2="100" y1="${y(m.a)}" y2="${y(m.a)}" stroke="#ff5a5f" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/><line x1="0" x2="100" y1="${y(m.w)}" y2="${y(m.w)}" stroke="#ffb627" stroke-dasharray="3 3" stroke-width="1" vector-effect="non-scaling-stroke"/><polyline points="${h.map((v, i) => `${(i / (h.length - 1)) * 100},${y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="#f5efe4" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>`;
+}
+function drawTiles() {
+  const cs = S.who === 'pmu' ? Object.keys(CN) : OWN[S.who].c;
+  $('#groups').innerHTML = cs.map(c => `<div class="grp"><h3><span class="code" style="background:${COL[c]}">${c}</span>${CN[c]} <small class="muted" style="font-weight:500">· ${esc(Object.values(OWN).find(o => o.lad && o.c.includes(c)).n)}</small></h3><div class="tiles">` +
+    M.filter(m => m.c === c).map(m => { const v = S.val[m.id], L = lvl(m, v);
+      return `<button type="button" class="tile s-${L} ${S.sel === m.id ? 'sel' : ''}" data-id="${m.id}"><div class="nm">${esc(m.n)}</div><div class="val">${fmt(m, v)} <small>${esc(m.u)}</small></div><div class="th">${m.down ? 'watch below' : 'watch'} ${m.w} · act ${m.a}</div>${spark(m)}</button>`; }).join('') + '</div></div>').join('');
+}
+function drawForecast() {
+  const m = byId[S.sel] || M[1], h = S.hist[m.id].slice(-30), H = 15, f = fit(m);
+  const fut = Array.from({length: H + 1}, (_, i) => i === 0 ? h.at(-1) : forecast(m, i));
+  const all = [...h, ...fut, m.a, m.w], mn = Math.min(...all), mx = Math.max(...all), pad = (mx - mn) * 0.18 || 1, lo = Math.max(0, mn - pad), hi = mx + pad;
+  const Wd = 720, Ht = 210, L = 40, R = 14, T = 14, B = 26, n = h.length - 1 + H;
+  const X = i => L + i / n * (Wd - L - R), Y = v => T + (1 - (v - lo) / (hi - lo || 1)) * (Ht - T - B);
+  const past = h.map((v, i) => `${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const x0 = h.length - 1, sd = Math.max(f.sd, (hi - lo) * 0.015);
+  const up = fut.map((v, i) => `${X(x0 + i).toFixed(1)},${Y(v + sd * Math.sqrt(i) * 1.6).toFixed(1)}`), dn = fut.map((v, i) => `${X(x0 + i).toFixed(1)},${Y(Math.max(0, v - sd * Math.sqrt(i) * 1.6)).toFixed(1)}`).reverse();
+  const futL = fut.map((v, i) => `${X(x0 + i).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const tw = ttb(m, m.w), ta = ttb(m, m.a), L0 = lvl(m, S.val[m.id]);
+  const msg = L0 === 'act' ? `Past the act line now` : ta < Infinity && ta <= H ? `Crosses act line in ~${ta} min` : L0 === 'watch' ? 'Past the watch line' : tw < Infinity && tw <= H ? `Crosses watch line in ~${tw} min` : 'Stays within limits for 15 min';
+  const bad = L0 !== 'ok' || (tw <= H && tw < Infinity);
+  let g = '';
+  for (let k = 0; k <= 3; k++) { const v = lo + (hi - lo) * k / 3; g += `<line x1="${L}" x2="${Wd - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="rgba(255,255,255,.06)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="rgba(245,239,228,.5)">${m.int ? Math.round(v) : v.toFixed(m.u === '%' || m.u === 'min' ? 0 : 1)}</text>`; }
+  [[m.a, '#ff5a5f', 'act'], [m.w, '#ffb627', 'watch']].forEach(([v, c, t]) => g += `<line x1="${L}" x2="${Wd - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${c}" stroke-dasharray="5 5"/><text x="${Wd - R}" y="${Y(v) - 5}" text-anchor="end" font-size="10.5" fill="${c}">${t} ${m.a === v ? m.a : m.w}</text>`);
+  [0, x0, n].forEach((i, k) => g += `<text x="${X(i)}" y="${Ht - 8}" text-anchor="${k === 0 ? 'start' : k === 2 ? 'end' : 'middle'}" font-size="10.5" fill="rgba(245,239,228,.55)">${k === 1 ? 'now ' : ''}${hhmm(S.t - x0 + i)}</text>`);
+  $('#fcb').innerHTML = `<div class="fch"><b>${esc(m.n)}</b><span class="mono">${fmt(m, S.val[m.id])} ${esc(m.u)} → ${fmt(m, fut[10])} in 10 min</span><span class="ttb ${bad ? '' : 'ok'}">${msg}</span><span class="muted" style="font-size:12px;margin-left:auto">model fit R² ${f.r2.toFixed(2)} · owner ${esc(OWN[m.o].n)}</span></div>
+  <svg viewBox="0 0 ${Wd} ${Ht}" role="img" aria-label="${esc(m.n)} reading for the last 30 minutes and a 15 minute forecast">${g}
+  <polygon points="${up.join(' ')} ${dn.join(' ')}" fill="rgba(255,182,39,.14)"/>
+  <line x1="${X(x0)}" x2="${X(x0)}" y1="${T}" y2="${Ht - B}" stroke="rgba(255,255,255,.25)"/>
+  <polyline points="${past}" fill="none" stroke="#f5efe4" stroke-width="2.4"/><polyline points="${futL}" fill="none" stroke="#ffb627" stroke-width="2.4" stroke-dasharray="6 5"/>
+  <circle cx="${X(x0)}" cy="${Y(h.at(-1))}" r="5" fill="#f5efe4"/></svg>`;
+}
+function drawAlerts() {
+  const mine = S.alerts.filter(a => S.who === 'pmu' || byId[a.mid].o === S.who).slice(0, 10);
+  $('#alerts').innerHTML = mine.length ? mine.map(a => {
+    const m = byId[a.mid], v = S.val[m.id], steps = a.closed ? [] : stepsOf(a), lad = OWN[m.o].lad, age = S.t - a.t0;
+    const sla = a.ack ? `acknowledged in ${a.ack - a.t0} min` : `${Math.max(0, 2 - age)} min to acknowledge`;
+    return `<article class="al ${a.closed ? 'done' : a.sev}" data-a="${a.id}"><h3><span class="tag">${a.closed ? 'Resolved' : SEVN[a.sev]}</span>${esc(m.n)}</h3>
+      <div class="meta"><span>Now <b style="color:var(--cream)">${fmt(m, v)} ${esc(m.u)}</b></span><span>watch ${m.w} · act ${m.a}</span><span>raised ${hhmm(a.t0)}</span>${a.closed ? '' : `<span>${esc(sla)}</span>`}</div>
+      ${a.closed ? '' : `<div class="ladder">${lad.map((p, i) => `<span class="${i <= a.esc ? 'on' : ''}">${esc(p)}</span>`).join('')}</div>
+      <ul class="steps">${steps.map((t, i) => `<li><label><input type="checkbox" data-step="${i}" ${a.done[i] ? 'checked' : ''} ${a.ack ? '' : 'disabled'}><span>${esc(t)}</span></label></li>`).join('')}</ul>
+      <div class="row">${a.ack ? '' : '<button type="button" class="ack" data-do="ack">Acknowledge</button>'}<button type="button" data-do="focus">Inspect forecast</button>${S.who === 'pmu' && !a.ack ? '<button type="button" data-do="esc">Escalate now</button>' : ''}</div>`}
+    </article>`; }).join('') : `<div class="empty">All readings for ${esc(OWN[S.who].n)} are within limits. Run a rehearsal drill on the map to see the copilot respond.</div>`;
+}
+function drawCopilot() {
+  const top = REC[0], open = S.alerts.filter(a => !a.closed && (S.who === 'pmu' || byId[a.mid].o === S.who));
+  const nAct = open.filter(a => a.sev === 'act').length, nW = open.filter(a => a.sev === 'watch').length, nP = open.filter(a => a.sev === 'pre').length;
+  let brief = `<b>${hhmm(S.t)}</b> · ${nAct} act, ${nW} watch, ${nP} early warning${nP === 1 ? '' : 's'} for ${esc(OWN[S.who].n)}. `;
+  if (top) {
+    const m = top.m;
+    brief += top.sev === 'act' ? `Biggest risk: <b>${esc(short(m))}</b> is past its act line at ${fmt(m, top.v)} ${esc(m.u)}. ` : top.toA < Infinity && top.toA <= 15 ? `Biggest risk: <b>${esc(short(m))}</b> is on course to cross the act line in ~${top.toA} min (${fmt(m, top.v)} → ${fmt(m, top.p10)} ${esc(m.u)}). ` : `Watch <b>${esc(short(m))}</b>: ${fmt(m, top.v)} → ${fmt(m, top.p10)} ${esc(m.u)} in 10 min. `;
+    const delta = top.without.v - top.withA.v;
+    brief += Math.abs(delta) > 0.001 ? `Acting now keeps it ${m.down ? 'up' : 'down'} by ${m.int ? Math.round(Math.abs(delta)) : Math.abs(delta).toFixed(1)} ${esc(m.u)} at 10 min.` : '';
+  } else brief += 'Every reading is inside its limits and no forecast crosses a line in the next 12 minutes. Peak footfall is expected around 07:30.';
+  $('#brief').innerHTML = brief;
+  const key = REC.map(c => c.m.id + c.sev + c.action).join('|');
+  if (!top) { if (recKey !== 'calm') { $('#nba').innerHTML = `<div class="calm">No action needed right now.<br>Try a rehearsal drill on the map.</div>`; recKey = 'calm'; } return; }
+  const m = top.m, f2 = v => fmt(m, v) + ' ' + m.u, better = m.down ? top.withA.v > top.without.v : top.withA.v < top.without.v;
+  const why = [`Now ${f2(top.v)}; watch ${m.w}, act ${m.a}`, top.toA === 0 ? 'Already past the act line' : top.toA < Infinity ? `Forecast crosses the act line in ~${top.toA} min` : top.toW < Infinity && top.toW > 0 ? `Forecast crosses the watch line in ~${top.toW} min` : `Forecast ${f2(top.p10)} in 10 min`, top.a && !top.a.ack ? `Not yet acknowledged; escalation is at ${OWN[m.o].lad[top.a.esc]}` : top.a ? `${Object.keys(top.a.done).length} of ${top.steps.length} playbook steps done` : 'AI cameras see density building; no alert yet'];
+  const lb = LEDS.find(b => b.t === m.id && b.alt); if (lb && m.u === '/m²') why.push(`LED ${lb.id} is already pointing walkers to ${lb.alt[0]} (${lb.alt[2]} min)`);
+  if (key !== recKey) {
+    recKey = key;
+    $('#nba').innerHTML = `<div class="nba"><div class="lab">Next best action <span class="sev ${top.sev}">${SEVN[top.sev]}</span><span style="margin-left:auto;color:var(--mut);letter-spacing:.08em">${m.c}</span></div>
+      <h3 id="nbaT">${esc(top.action)}</h3><div class="who">at <b>${esc(short(m))}</b> · owner <b>${esc(top.owner)}</b></div>
+      <div class="why" id="nbaWhy"></div>
+      <div class="impact"><div><span>Without action</span><b id="nbW" style="color:#ff9ea1"></b></div><div><span>With action</span><b id="nbA" style="color:var(--ok)"></b></div><div><span>Act line in</span><b id="nbP"></b></div></div>
+      <div class="conf">Confidence <i><b id="nbC"></b></i><span id="nbCv"></span></div>
+      <div class="acts"><button type="button" class="go" data-rec="0">Approve &amp; dispatch</button><button type="button" class="sec" data-ex="1">Why this?</button><button type="button" class="sec" data-focus="${m.id}">Inspect</button></div></div>
+      ${REC.length > 1 ? `<div class="next"><h4>Up next</h4>${REC.slice(1).map((c, i) => `<div class="nx"><span class="d" style="background:${c.sev === 'act' ? 'var(--red)' : c.sev === 'watch' ? 'var(--mari)' : '#7dd3fc'}"></span><span class="tx">${esc(c.action)}<small>${esc(short(c.m))} · ${fmt(c.m, c.v)} ${esc(c.m.u)} → ${fmt(c.m, c.p10)} · ${esc(c.owner)}</small></span><button type="button" data-rec="${i + 1}">Approve</button></div>`).join('')}</div>` : ''}`;
+  }
+  $('#nbaWhy').innerHTML = why.map(w => `<div>${esc(w)}</div>`).join('');
+  $('#nbW').textContent = f2(top.without.v); $('#nbA').textContent = f2(top.withA.v);
+  $('#nbP').textContent = top.toA === 0 ? 'crossed' : top.toA < Infinity ? `~${top.toA} min` : 'not in 30 min'; $('#nbP').style.color = top.toA === 0 ? '#ff9ea1' : top.toA < 15 ? 'var(--mari)' : 'var(--cream)';
+  $('#nbC').style.width = top.conf + '%'; $('#nbCv').textContent = top.conf + '%';
+}
+function drawEyes() {
+  $('#cams').innerHTML = CAMS.map(([id, n, z], i) => {
+    const m = byId[z], k = 0.92 + ((i * 37) % 17) / 100, v = Math.max(0.2, S.val[m.id] * k), p = Math.max(0.2, proj(m) * k);
+    const flow = Math.round(v * 60 * Math.max(0.25, 1.35 - v * 0.2)), cf = v >= 4.5 && i % 2 === 0, c = x => x >= m.a ? '#ff6b6b' : x >= m.w ? 'var(--mari)' : 'var(--ok)';
+    return `<div class="cam"><span><b>${esc(n)}</b><span class="id">${id}</span></span><span class="d" style="color:${c(v)}">${v.toFixed(1)}</span><span class="d" style="color:${c(p)}">${p > v + 0.05 ? '↗' : p < v - 0.05 ? '↘' : '→'} ${p.toFixed(1)}</span><span class="f">${flow}/min/m${cf ? '<br><b style="color:#ff6b6b">counter-flow</b>' : ''}</span></div>`; }).join('');
+  $('#leds').innerHTML = LEDS.map(b => { const g = boardMsg(b);
+    return `<div class="led"><div class="scr"><span class="en" style="color:${g.c}">${esc(g.en)}</span><span class="hi" lang="hi" style="color:${g.c}">${esc(g.hi || '')}</span></div><div class="lab"><span>${b.id} · ${esc(b.n)}</span><select data-led="${b.id}" aria-label="Message for ${esc(b.n)}">${Object.entries(OVR).map(([k, t]) => `<option value="${k}" ${(S.ovr[b.id] || '') === k ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div></div>`; }).join('');
+}
+function drawOps() {
+  const open = c => S.alerts.filter(a => !a.closed && byId[a.mid].c === c).reduce((n, a) => n + (a.sev === 'act' ? 4 : 1), 0);
+  const cl = [['North · Bhupatwala', 94 - open('C2') - (S.val.bhu >= 4 ? 5 : 0)], ['Centre · Har Ki Pauri', 91 - open('C1') - open('C5')], ['South · Kankhal', 93 - open('C3') - open('C4')]];
+  $('#ready').innerHTML = cl.map(([n, v]) => { v = Math.max(55, v); const c = v >= 90 ? 'var(--ok)' : v >= 85 ? 'var(--mari)' : 'var(--red)'; return `<div class="b"><span>${n}</span><i><b style="width:${v}%;background:${c}"></b></i><span class="mono">${v}</span></div>`; }).join('') + '<div class="muted" style="font-size:12px;margin-top:6px">Peak go-ahead needs 90+ in every cluster.</div>';
+  const k = intensity(S.t), d = [['Seva Corps sevaks', Math.round(7600 + k * 300), 8000], ['Police & home guards', 11850, 12000], ['Ambulances staged', 92, 100], ['Divers & rescue boats', 64, 64]];
+  $('#duty').innerHTML = d.map(([n, v, p]) => { const r = Math.min(100, Math.round(v / p * 100)); return `<div class="b"><span>${n}</span><i><b style="width:${r}%;background:${r >= 97 ? 'var(--ok)' : 'var(--mari)'}"></b></i><span class="mono">${r}%</span></div>`; }).join('') + '<div class="muted" style="font-size:12px;margin-top:6px">Against the shift plan, sample figures.</div>';
+}
+function drawLog() { $('#tlog').innerHTML = S.log.map(l => `<tr><td class="mono">${hhmm(l.t)}</td><td>${esc(l.ev)}</td><td>${esc(l.r)}</td><td>${esc(l.who)}</td></tr>`).join('') || '<tr><td colspan="4">No events yet.</td></tr>'; }
+function drawBook() {
+  $('#owners').innerHTML = Object.values(OWN).map(o => `<div class="own"><h3>${esc(o.n)}</h3><p>${esc(o.d)}</p><p style="margin-top:6px">${o.c.map(c => `<span class="code" style="background:${COL[c]};margin-right:4px">${c}</span>`).join('')}</p></div>`).join('');
+  $('#tbook').innerHTML = M.map(m => `<tr><td><span class="code" style="background:${COL[m.c]}">${m.c}</span></td><td>${esc(m.n)}</td><td>${m.down ? '≤ ' : '≥ '}${m.w} ${esc(m.u)}</td><td>${m.down ? '≤ ' : '≥ '}${m.a} ${esc(m.u)}</td><td>${OWN[m.o].lad.map(esc).join(' → ')}</td><td><ol>${PB[m.pb].a.map(t => `<li>${esc(t)}</li>`).join('')}</ol></td></tr>`).join('');
+}
+function draw() {
+  $('#clock').textContent = '14 Apr 2027 · ' + hhmm(S.t);
+  const kri = Math.max(60, 92 - S.alerts.filter(a => !a.closed && a.sev === 'act').length * 3 - S.alerts.filter(a => !a.closed && a.sev === 'watch').length);
+  $('#kri').textContent = kri; $('#ringc').style.strokeDashoffset = 94.2 * (1 - kri / 100); $('#ringc').style.stroke = kri >= 90 ? '#3fc1a5' : kri >= 85 ? '#ffb627' : '#ff5a5f';
+  drawMap(); drawTiles(); drawForecast(); drawCopilot(); drawOps();
+  if (!document.activeElement?.closest?.('#leds')) drawEyes();
+  if (!document.activeElement?.closest?.('#alerts') && !hoverAlerts) drawAlerts();
+  if (!$('#v-log').hidden) drawLog();
+}
+let hoverAlerts = false;
+$('#alerts').addEventListener('pointerenter', () => hoverAlerts = true); $('#alerts').addEventListener('pointerleave', () => { hoverAlerts = false; drawAlerts(); });
+function tick() { step(); think(); draw(); }
+
+// seed
+for (let i = 0; i < 30; i++) { S.t++; readings(); }
+check(); S.alerts.forEach(a => { a.t0 = S.t - 1; }); think(); drawBook(); draw(); drawAlerts();
+let timer = null;
+function setSpeed() { clearInterval(timer); const ms = +$('#speed').value; if (ms) timer = setInterval(tick, ms); }
+$('#speed').addEventListener('change', setSpeed);
+
+// events
+$$('nav.tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('nav.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#v-live').hidden = b.dataset.v !== 'live'; $('#v-book').hidden = b.dataset.v !== 'book'; $('#v-log').hidden = b.dataset.v !== 'log';
+  if (b.dataset.v === 'log') drawLog();
+}));
+const INJ = {sub: 0, fb: 2.4, hjn: 1.6, nh334: 7, colkan: 1300, rumour: 28, lost: 85};
+$$('[data-inj]').forEach(b => b.addEventListener('click', () => {
+  const id = b.dataset.inj; if (id === 'sub') S.ramp = 14; else S.inc[id] += INJ[id];
+  S.sel = id; addLog('Rehearsal drill injected', byId[id], 'PMU drill desk');
+  readings(); check(); think(); draw(); drawAlerts();
+  toast(`<b>Drill started · ${esc(short(byId[id]))}</b>Watch the copilot pick it up and recommend the next step.`, 'w');
+}));
+$('#alerts').addEventListener('change', e => {
+  const cb = e.target.closest('[data-step]'); if (!cb) return;
+  const a = S.alerts.find(x => x.id === cb.closest('[data-a]').dataset.a); if (!a) return;
+  const m = byId[a.mid], st = stepsOf(a)[+cb.dataset.step];
+  if (cb.checked) { a.done[cb.dataset.step] = S.t; addLog('Action done: ' + st, m, OWN[m.o].lad[0]); } else delete a.done[cb.dataset.step];
+  think(); drawCopilot();
+});
+$('#alerts').addEventListener('click', e => {
+  const b = e.target.closest('[data-do]'); if (!b) return;
+  const a = S.alerts.find(x => x.id === b.closest('[data-a]').dataset.a); if (!a) return; const m = byId[a.mid];
+  if (b.dataset.do === 'ack') { a.ack = S.t; addLog(`Acknowledged in ${S.t - a.t0} min`, m, OWN[m.o].lad[a.esc]); }
+  if (b.dataset.do === 'esc') { a.esc = Math.min(2, a.esc + 1); addLog('Escalated by PMU to ' + OWN[m.o].lad[a.esc], m, 'PMU war room'); }
+  if (b.dataset.do === 'focus') { S.sel = m.id; drawForecast(); $('#fc').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+  think(); draw(); drawAlerts();
+});
+$('#copilot').addEventListener('click', e => {
+  const r = e.target.closest('[data-rec]'), ex = e.target.closest('[data-ex]'), fo = e.target.closest('[data-focus]');
+  if (r) { const c = REC[+r.dataset.rec]; if (c) { dispatch(c); think(); draw(); drawAlerts(); } }
+  if (ex && REC[0]) { const c = REC[0]; say('me', 'Why this action?'); say('ai', explain(c)); }
+  if (fo) { S.sel = fo.dataset.focus; drawForecast(); drawMap(); $('#fc').scrollIntoView({behavior: 'smooth', block: 'center'}); }
+});
+$('#auto').addEventListener('click', () => { S.auto = !S.auto; $('#auto').setAttribute('aria-checked', S.auto); addLog(`Autopilot for early warnings turned ${S.auto ? 'on' : 'off'}`, null, OWN[S.who].n); toast(`<b>Autopilot ${S.auto ? 'on' : 'off'}</b>${S.auto ? 'Pre-authorised early-warning steps will be dispatched automatically and logged.' : 'Every step now needs your approval.'}`, 'g'); });
+$('#leds').addEventListener('change', e => { const sel = e.target.closest('[data-led]'); if (!sel) return; S.ovr[sel.dataset.led] = sel.value; const b = LEDS.find(x => x.id === sel.dataset.led); addLog(sel.value ? `LED ${b.id} overridden: ${OVR[sel.value]}` : `LED ${b.id} back to AI auto`, null, OWN[S.who].n); sel.blur(); drawEyes(); drawMap(); });
+function pickZone(id) { S.sel = id; drawForecast(); drawMap(); drawTiles(); }
+$('#map').addEventListener('click', e => { const g = e.target.closest('.zone'); if (g) pickZone(g.dataset.id); });
+$('#map').addEventListener('keydown', e => { const g = e.target.closest('.zone'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickZone(g.dataset.id); } });
+$('#groups').addEventListener('click', e => { const t = e.target.closest('.tile'); if (t) { pickZone(t.dataset.id); $('#fc').scrollIntoView({behavior: 'smooth', block: 'center'}); } });
+
+// desks
+let pick = S.who;
+function drawDesks() { $('#desks').innerHTML = Object.entries(OWN).map(([k, o]) => `<button type="button" class="desk" data-k="${k}" aria-pressed="${k === pick}"><b>${esc(o.n)}</b><span>${esc(o.d)}</span></button>`).join(''); }
+function setWho() { $('#who').textContent = OWN[S.who].n + ' ▾'; $('#whoName').textContent = OWN[S.who].n; recKey = ''; think(); draw(); drawAlerts(); }
+drawDesks();
+$('#who').addEventListener('click', () => { pick = S.who; drawDesks(); $('#login').hidden = false; $('#enter').focus(); });
+$('#desks').addEventListener('click', e => { const d = e.target.closest('.desk'); if (d) { pick = d.dataset.k; drawDesks(); } });
+$('#enter').addEventListener('click', () => { S.who = pick; $('#login').hidden = true; addLog('Signed in to desk', null, OWN[S.who].n); setWho(); if (!timer) setSpeed(); });
+$('#cancel').addEventListener('click', () => { $('#login').hidden = true; if (!timer) setSpeed(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#login').hidden) { $('#login').hidden = true; if (!timer) setSpeed(); } });
+
+// Sahayak chat
+function explain(c) {
+  const m = c.m, f = fit(m), d = c.without.v - c.withA.v;
+  return `I ranked ${REC.length} options by severity, time to the act line, whether the owner has acknowledged, and life-safety weight (crowds and stations first).\n\n${short(m)} came first: ${fmt(m, c.v)} ${m.u} now, trend ${f.b >= 0 ? '+' : ''}${(f.b).toFixed(m.int ? 0 : 2)} ${m.u}/min (fit R² ${f.r2.toFixed(2)}), and the morning peak still building.\n\nI simulated the next 10 minutes twice. Without action: ${fmt(m, c.without.v)} ${m.u}. With "${c.action}": ${fmt(m, c.withA.v)} ${m.u}${Math.abs(d) > 0 ? ` (${m.int ? Math.round(Math.abs(d)) : Math.abs(d).toFixed(1)} ${m.u} ${m.down ? 'higher' : 'lower'})` : ''}.\n\nThe step is pre-authorised in the ${m.c} playbook, so ${c.owner} can act without waiting for permission.`;
+}
+function answer(q) {
+  const t = q.toLowerCase(), top = REC[0];
+  if (/next|what should|do now|priorit|first|recommend/.test(t)) return top ? `Next: ${top.action}\nWhere: ${short(top.m)} · owner ${top.owner}\nWhy: ${fmt(top.m, top.v)} → ${fmt(top.m, top.p10)} ${top.m.u} in 10 min (watch ${top.m.w}, act ${top.m.a}).\nWith the action I expect ${fmt(top.m, top.withA.v)} instead of ${fmt(top.m, top.without.v)} ${top.m.u}.${REC[1] ? `\n\nAfter that: ${REC[1].action} (${short(REC[1].m)}).` : ''}` : 'Nothing needs action right now: every reading is inside its limits and no forecast crosses a line in the next 12 minutes. Keep LED boards on auto and watch Har Ki Pauri as the 07:30 peak builds.';
+  const find = M.find(m => t.includes(short(m).toLowerCase().split(' ')[0].toLowerCase()) && short(m).length > 3);
+  const topic = [[/footbridge|bridge/, 'fb'], [/har ki|hkp|island|brahmakund/, 'hkp'], [/subhash/, 'sub'], [/station|platform|train|rail|haridwar jn/, 'hjn'], [/road|traffic|jam|queue|highway|nh/, 'nh334'], [/water|coliform|ganga|bathe|clean/, 'colhkp'], [/toilet|swachh|sanitation/, 'swachh'], [/rumou?r|fake|collapse|social/, 'rumour'], [/lost|child|missing|elder/, 'lost'], [/park/, 'park']].find(([re]) => re.test(t));
+  const m = topic ? byId[topic[1]] : find;
+  if (m) {
+    const v = S.val[m.id], L = lvl(m, v), a = S.alerts.find(x => x.mid === m.id && !x.closed), st = a ? stepsOf(a) : PB[m.pb][L === 'act' ? 'a' : 'w'];
+    const tw = ttb(m, m.w), ta = ttb(m, m.a);
+    let r = `${m.n}: ${fmt(m, v)} ${m.u} now, ${fmt(m, proj(m))} forecast in 10 min (watch ${m.w}, act ${m.a}). Owner: ${OWN[m.o].n}.`;
+    r += L === 'act' ? '\nStatus: past the act line.' : L === 'watch' ? '\nStatus: past the watch line.' : ta < Infinity ? `\nForecast crosses the act line in ~${ta} min.` : tw < Infinity ? `\nForecast crosses the watch line in ~${tw} min.` : '\nStatus: within limits.';
+    if (m.c === 'C4' && L === 'ok') r += '\nSafe to bathe: below the 2,500 MPN limit. The ritual is never changed; if it rises we advise the upstream ghat.';
+    if (m.id === 'rumour') r += '\nFor a "bridge collapse" rumour: confirm with SSP Kumbh in under 5 min, publish a Kumbh Satya rebuttal in Hindi and English, and have Ganga Sabha loudspeakers read it out.';
+    r += `\n\n${a ? (a.ack ? 'Next playbook step' : 'Acknowledge, then') : L === 'ok' ? 'If it rises' : 'Steps'}: ${st.slice(a ? Math.max(0, nextStepIdx(a)) : 0, (a ? Math.max(0, nextStepIdx(a)) : 0) + 2).join('; ')}.`;
+    return r;
+  }
+  return 'I can explain any reading, forecast or owner, and tell you the next best step. Try "What should I do next?", "Is the station safe?" or "Is the water safe at Har Ki Pauri?"';
+}
+function say(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; $('#chat').append(d); $('#chat').scrollTop = 1e6; return d; }
+function typeOut(el, text) { let i = 0; const f = () => { i = Math.min(text.length, i + 4); el.textContent = text.slice(0, i); $('#chat').scrollTop = 1e6; if (i < text.length) setTimeout(f, 12); }; f(); }
+function ask(q) { if (!q.trim()) return; say('me', q); const d = say('ai', '…'); setTimeout(() => typeOut(d, answer(q)), 350); addLog('Sahayak asked: ' + q.slice(0, 80), null, OWN[S.who].n); }
+$('#ask').addEventListener('submit', e => { e.preventDefault(); const q = $('#q').value; $('#q').value = ''; ask(q); });
+$$('.sugs button').forEach(b => b.addEventListener('click', () => ask(b.dataset.q)));
+}
+</script>
+</body>
+</html>
